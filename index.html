@@ -1456,6 +1456,22 @@ details div a.dd-all{font-weight:700;color:var(--p);border-bottom:1px solid rgba
  -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 20%)!important;mask-image:linear-gradient(90deg,transparent 0%,#000 20%)!important}
 #plist .row-c .lab-art .la-t svg,#plist .row-c .lab-art .la-a svg{left:0!important;width:100%!important;height:100%!important}
 #plist .row-c .lab-art .la-a::before{display:none!important}
+
+/* ===== all buttons (except menu): blue, white on hover ===== */
+.btn,.btn.alt,.btn.ghost,a.btn,button.btn,.close .btn,.close .btn.ghost,.crs-act .btn,.crs-act .btn.alt,
+.cf,.tc,.lab-watch,.ec-go,.cb-f button[type=submit],form button[type=submit],
+#plist .row-c .arr,.ex-a,.tsmc-hl .th-go,.totop,.cb-fab,.cb-launch,#cbBtn,.cb-btn{
+ background:linear-gradient(135deg,#0a58c9,#0a7cff)!important;color:#fff!important;border:1px solid #0a58c9!important;
+ transition:background .2s,color .2s,border-color .2s,transform .2s!important}
+.btn svg,.cf svg,.tc svg,.lab-watch svg,.arr svg,.ex-a svg,.th-go svg,.totop svg{color:inherit!important}
+.btn:hover,.btn.alt:hover,.btn.ghost:hover,a.btn:hover,button.btn:hover,.close .btn:hover,.close .btn.ghost:hover,.crs-act .btn:hover,.crs-act .btn.alt:hover,
+.cf:hover,.tc:hover,.lab-watch:hover,.ec-go:hover,form button[type=submit]:hover,
+#plist .row-c:hover .arr,#plist .row-c:nth-child(n):hover .arr,#plist .row-c .arr:hover,a:hover>.ex-a,.ex-a:hover,.tsmc-hl:hover .th-go,.totop:hover,.cb-fab:hover,.cb-launch:hover,#cbBtn:hover,.cb-btn:hover,
+.btn:focus-visible,.cf:focus-visible,.tc:focus-visible,.lab-watch:focus-visible{
+ background:#fff!important;color:#0a58c9!important;border-color:#0a58c9!important}
+.totop:hover circle{stroke:#0a58c9!important}
+.cf.on,.cf[aria-pressed="true"],.tc.on,.tc[aria-current],.tc.is-on{background:linear-gradient(135deg,#06306e,#0a58c9)!important;color:#fff!important;border-color:#f6c453!important;box-shadow:0 0 0 2px rgba(246,196,83,.35)!important}
+.cf.on:hover,.cf[aria-pressed="true"]:hover{background:#fff!important;color:#0a58c9!important}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>

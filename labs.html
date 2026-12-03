@@ -1232,6 +1232,32 @@ details div a.dd-all{font-weight:700;color:var(--p);border-bottom:1px solid rgba
 @media (max-width:900px){.bar .logo-um img{height:84px!important}}
 @media (max-width:600px){.bar .logo-um img{height:78px!important}}
 @media (max-width:900px){.bar{height:auto!important;min-height:92px!important;padding-top:6px!important;padding-bottom:6px!important}}
+
+/* ===== all buttons (except menu): blue, white on hover ===== */
+.btn,.btn.alt,.btn.ghost,a.btn,button.btn,.close .btn,.close .btn.ghost,.crs-act .btn,.crs-act .btn.alt,
+.cf,.tc,.lab-watch,.ec-go,.cb-f button[type=submit],form button[type=submit],
+#plist .row-c .arr,.ex-a,.tsmc-hl .th-go,.totop,.cb-fab,.cb-launch,#cbBtn,.cb-btn{
+ background:linear-gradient(135deg,#0a58c9,#0a7cff)!important;color:#fff!important;border:1px solid #0a58c9!important;
+ transition:background .2s,color .2s,border-color .2s,transform .2s!important}
+.btn svg,.cf svg,.tc svg,.lab-watch svg,.arr svg,.ex-a svg,.th-go svg,.totop svg{color:inherit!important}
+.btn:hover,.btn.alt:hover,.btn.ghost:hover,a.btn:hover,button.btn:hover,.close .btn:hover,.close .btn.ghost:hover,.crs-act .btn:hover,.crs-act .btn.alt:hover,
+.cf:hover,.tc:hover,.lab-watch:hover,.ec-go:hover,form button[type=submit]:hover,
+#plist .row-c:hover .arr,#plist .row-c:nth-child(n):hover .arr,#plist .row-c .arr:hover,a:hover>.ex-a,.ex-a:hover,.tsmc-hl:hover .th-go,.totop:hover,.cb-fab:hover,.cb-launch:hover,#cbBtn:hover,.cb-btn:hover,
+.btn:focus-visible,.cf:focus-visible,.tc:focus-visible,.lab-watch:focus-visible{
+ background:#fff!important;color:#0a58c9!important;border-color:#0a58c9!important}
+.totop:hover circle{stroke:#0a58c9!important}
+.cf.on,.cf[aria-pressed="true"],.tc.on,.tc[aria-current],.tc.is-on{background:linear-gradient(135deg,#06306e,#0a58c9)!important;color:#fff!important;border-color:#f6c453!important;box-shadow:0 0 0 2px rgba(246,196,83,.35)!important}
+.cf.on:hover,.cf[aria-pressed="true"]:hover{background:#fff!important;color:#0a58c9!important}
+
+/* lab jump bar: blue chips, white when selected/hovered */
+.lab-nav ul{gap:8px!important;scrollbar-width:none}
+.lab-nav ul::-webkit-scrollbar{display:none}
+.lab-nav a,.lab-nav a[class]{background:linear-gradient(135deg,#0a58c9,#0a7cff)!important;color:#fff!important;border:1px solid #0a58c9!important;transition:background .2s,color .2s!important}
+.lab-nav a:hover,.lab-nav a.on:hover,.lab-nav a:focus-visible{background:#fff!important;color:#0a58c9!important;border-color:#0a58c9!important}
+.lab-nav a,.lab-nav a[class]{padding:9px 15px!important;font-size:.875rem!important}
+@media (min-width:1100px){.lab-nav ul{flex-wrap:nowrap!important;overflow:visible!important}}
+.lab-nav ul,.lab-nav ul[class]{flex-wrap:wrap!important;justify-content:center!important;overflow:visible!important;border-radius:28px!important;width:fit-content!important;max-width:100%!important}
+@media (max-width:760px){.lab-nav ul{flex-wrap:nowrap!important;overflow-x:auto!important;justify-content:flex-start!important;border-radius:999px!important}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -1563,7 +1589,7 @@ details div a.dd-all{font-weight:700;color:var(--p);border-bottom:1px solid rgba
   t.innerHTML='<svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" pathLength="1"/></svg><span aria-hidden="true"><svg class="ic-l" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /></svg></span>';
   document.body.appendChild(t);
   var ring=t.querySelector('circle'),tk=false;
-  t.addEventListener('click',function(){scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
+  t.addEventListener('click',function(){var n=document.querySelector('.lab-nav'),hb=document.querySelector('header'),off=(hb?hb.offsetHeight:0)+12,y=n?n.getBoundingClientRect().top+scrollY-off:0;scrollTo({top:(n&&scrollY>y+20)?y:0,behavior:reduce?'auto':'smooth'})});t.setAttribute('aria-label','Back to lab menu');
   function upd(){
     var max=document.documentElement.scrollHeight-innerHeight,p=max>0?scrollY/max:0;
     ring.style.strokeDashoffset=1-p;t.classList.toggle('show',scrollY>500);tk=false;
@@ -1655,6 +1681,7 @@ details div a.dd-all{font-weight:700;color:var(--p);border-bottom:1px solid rgba
     else if(e.key==='Tab'){var f=$('button',box),a=document.activeElement,k=f.indexOf(a);e.preventDefault();f[(k+(e.shiftKey?-1:1)+f.length)%f.length].focus()}});
   /* active chip follows scroll */
   var chips=$('.lab-nav a'),blocks=$('.lab-b');
+  chips.forEach(function(c){c.addEventListener('click',function(){chips.forEach(function(x){x.classList.toggle('on',x===c)})})});
   if('IntersectionObserver' in window){
     var vis={};var io=new IntersectionObserver(function(en){en.forEach(function(e){vis[e.target.id]=e.isIntersecting?e.intersectionRatio:0});
       var best=null,bv=0;for(var k in vis){if(vis[k]>bv){bv=vis[k];best=k}}
