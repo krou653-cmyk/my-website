@@ -1871,5 +1871,25 @@ body{padding-bottom:84px}
   });
 })();
 </script>
+
+<style>
+/* UM logo shine */
+.logo-um{position:relative;display:inline-block;isolation:isolate}
+.logo-um .um-shine{position:absolute;inset:0;pointer-events:none;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+ background:linear-gradient(110deg,transparent 0 38%,rgba(255,255,255,.0) 40%,rgba(255,255,255,.75) 50%,rgba(255,255,255,0) 60%,transparent 62% 100%);
+ background-size:250% 100%;background-repeat:no-repeat;background-position:150% 0;mix-blend-mode:screen;animation:umShine 2.8s ease-in-out infinite .6s}
+@keyframes umShine{0%{background-position:150% 0}45%,100%{background-position:-60% 0}}
+.logo-um:hover .um-shine{animation-duration:1.6s}
+@media (prefers-reduced-motion:reduce){.logo-um .um-shine{animation:none;opacity:0}}
+</style>
+<script>
+/* UM logo shine: mask the light sweep to the logo's own shape */
+(function(){var w=document.querySelector('.logo-um'),im=w&&w.querySelector('img');if(!im||w.querySelector('.um-shine'))return;
+ var s=document.createElement('span');s.className='um-shine';s.setAttribute('aria-hidden','true');
+ function fit(){s.style.left=im.offsetLeft+'px';s.style.top=im.offsetTop+'px';s.style.width=im.offsetWidth+'px';s.style.height=im.offsetHeight+'px';s.style.right='auto';s.style.bottom='auto'}
+ var u='url("'+im.currentSrc||im.src+'")';u='url("'+(im.currentSrc||im.src)+'")';s.style.webkitMaskImage=u;s.style.maskImage=u;
+ w.appendChild(s);fit();im.complete||im.addEventListener('load',fit);addEventListener('resize',fit);
+})();
+</script>
 </body>
 </html>
