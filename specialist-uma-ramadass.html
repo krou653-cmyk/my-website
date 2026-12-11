@@ -9,7 +9,7 @@
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0a58c9">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://smatrix.com.my; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; frame-src https://maps.google.com https://www.google.com; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://smatrix.com.my; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src https://docs.google.com; object-src 'none'; frame-src https://maps.google.com https://www.google.com; base-uri 'self'; form-action 'self'">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Universiti Malaya Smatrix IOC">
 <meta property="og:title" content="Professor Dr Uma Ramadass – Specialist | Universiti Malaya Smatrix IOC">
 <meta property="og:description" content="Specialist in Advanced Electronics, VLSI, FPGA Design, Embedded Systems, IoT &amp; Power Solutions at Universiti Malaya Smatrix Industry-on-Campus.">
@@ -1711,85 +1711,223 @@ body{padding-bottom:84px}
 <script>
 /* ===== IOC Assistant: guided FAQ chat (edit the answers in KB below) ===== */
 (function(){
-  var WA='60122702870',REG='https://docs.google.com/forms/d/e/1FAIpQLSdJVsHZVHjULqCqWG2zZh67DlTWvgVair8dpad9LXNLCcSA2g/viewform',CONTACT='contact-us.html';
+  var WA='60122702870',REG='https://docs.google.com/forms/d/e/1FAIpQLSdJVsHZVHjULqCqWG2zZh67DlTWvgVair8dpad9LXNLCcSA2g/viewform',CONTACT='contact-us.html',EMAIL='contact@university-malaya-smatrix-ioc.com';
+  var ORG='Universiti Malaya Smatrix IOC';
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function wa(t){return 'https://wa.me/'+WA+'?text='+encodeURIComponent(t)}
+  function esc(t){return String(t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 
-  var LABS={
-    emb:{n:'ARM-Based Embedded & IoT Design Lab',d:'ARM-based programming, real-time control, device integration and IoT dashboards.',fit:'microcontrollers, firmware, sensors and connected IoT products'},
-    fpga:{n:'FPGA Design Lab',d:'Hardware acceleration, high-level synthesis, place-and-route and timing analysis.',fit:'digital design, Verilog/VHDL and putting your logic on real FPGA hardware'},
-    pcb:{n:'PCB Design and EMC Lab',d:'Advanced layout, signal integrity, EMC compliance and design for manufacturing.',fit:'designing circuit boards that are ready for manufacturing'},
-    asic:{n:'ASIC Design Lab',d:'RTL design, logic synthesis, physical layout and functional verification, using Cadence Xcelium, Genus, Virtuoso and Spectre on the TSMC 28nm design library.',fit:'chip design: RTL, verification and the full front-end to back-end flow'},
-    tv:{n:'Testing and Validation Lab',d:'Oscilloscopes, signal generators and meters to test and validate every design.',fit:'test, measurement and proving that hardware works as designed'}
+  /* ---------- content (edit here) ---------- */
+  /* professional course areas: [short button label, full title, what it covers] */
+  var COURSES={
+    emb:{n:'Embedded Systems & IoT',c:[
+      ['Embedded Real-Time Systems','Embedded Real-Time Systems Engineering','ARM-Based Programming, Real-Time Control, Hardware Interfacing & Optimisation'],
+      ['ARM IoT Testing & Validation','ARM-Based IoT Systems Testing & Validation Engineering','Dashboard Automation, Device Integration & Functional Verification'],
+      ['Smart Power Grid Monitoring','ARM Cortex-Based Smart Power Grid Monitoring and Management','Embedded Control, Electrical Parameter Measurement, Communication Protocols and IoT Integration'],
+      ['ARM Telecommunication Systems','ARM Cortex-Based Telecommunication Systems Design and Development','Digital Communication, Signal Processing, Data Transmission and Network Integration']]},
+    fpga:{n:'FPGA Design',c:[
+      ['Digital Logic Circuit Engineering','Digital Logic Circuit Engineering','Combinational & Sequential Design, Simulation & Verification'],
+      ['FPGA DSP Engineering','FPGA-Based Digital Signal Processing (DSP) Engineering','Real-Time Algorithms, Hardware Acceleration & Optimisation'],
+      ['FPGA Hardware Implementation','FPGA Hardware Implementation Engineering','High Level Synthesis, Place-and-Route, Timing Analysis & Prototyping']]},
+    asic:{n:'ASIC / Chip Design',c:[
+      ['ASIC Front-End','ASIC Front-End Engineering','RTL Development, Logic Synthesis & Timing Analysis'],
+      ['ASIC Back-End','ASIC Back-End Design','Chip Layout Design, Simulation & Performance Optimisation'],
+      ['ASIC Functional Verification','ASIC Functional Design and Verification','SystemVerilog Testbench Development, Assertions & Coverage Analysis'],
+      ['ASIC Physical Design','ASIC Physical Design','Cadence Innovus-Based Floorplanning, Placement, Clock-Tree Synthesis, Routing & Timing Closure'],
+      ['ASIC Design-for-Test (DFT)','ASIC Design-for-Test (DFT)','Scan Architecture, ATPG, Fault Coverage & Test Pattern Validation']]},
+    pcb:{n:'PCB Design & EMC',c:[
+      ['PCB Engineering','Printed Circuit Board (PCB) Engineering','Advanced Layout, Signal Integrity & Design for Manufacturing']]}
   };
-  var MAIN=[['courses','Courses available'],['batch','Next batch dates'],['pick','Which lab suits me?'],['fees','Fees'],['register','How to register']];
+  /* R&D areas and the existing projects under each */
+  var AREAS=[
+    ['emb','Embedded & IoT',['Vehicle Control Unit (VCU)','SignSense smart glove (sign language to speech)','Haptic Vision Assist wearable reader','Vision-based barcode detection system']],
+    ['fpga','FPGA Design',['Energy-efficient shortest route finder','FPGA-based software-defined radio (SDR) receiver','FPGA-based AES encryption accelerator']],
+    ['asic','ASIC / Chip Design',['RISC-V processor design','Kogge–Stone adder design','ARM AXI-based UART controller','SystemVerilog verification of GPIO controller','ARM AXI-based FIFO buffer design','ARM AHB-to-APB bridge design']],
+    ['pcb','PCB Design & EMC',['VCU Sensor Hub PCB']],
+    ['energy','Energy & smart grid',['Smart electrical grid monitoring system']],
+    ['tel','Telecommunication',['FPGA-based software-defined radio (SDR) receiver']],
+    ['ns','Not sure yet',[]]
+  ];
+  var SPECIALISTS=[['Professor Dr Uma Ramadass','uma-ramadass'],['Professor Dr Ponnian J','ponnian-j'],['Assoc. Prof. Dr. Sharifah Fatmadiana','sharifah-fatmadiana'],['Dr. Mohamad Sofian bin Abu Talip','mohamad-sofian-abu-talip'],['Engr. Tadakamalla Gourav','tadakamalla-gourav'],['Mr. Mahazani bin Mohamad','mahazani-mohamad'],['Jasvinder Singh Aujla','jasvinder-singh-aujla'],['Pramita Kaur Sidhu','pramita-kaur-sidhu']];
 
-  /* every answer: text (html), quick replies, keywords used to match typed questions */
-  var KB={
-    hello:{k:['hi','hello','hey','hai','helo','salam','good morning','good afternoon','good evening','menu'],
-      a:function(){return {t:'<p>Hi! I\'m the <b>IOC Assistant</b> for Universiti Malaya Smatrix Industry-on-Campus.</p><p>I can help with our courses, upcoming batches, fees and registration. What would you like to know?</p>',q:MAIN}}},
-    courses:{k:['course','courses','program','programme','lab','labs','training','kursus','offer','available','list','what do you teach','subjects'],
-      a:function(){return {t:'<p>We run hands-on training in five <b>Labs</b>:</p><ul>'+Object.keys(LABS).map(function(k){return '<li><b>'+LABS[k].n+'</b>: '+LABS[k].d+'</li>'}).join('')+'</ul><p>Tap a lab for details.</p>',
-        q:[['lab:emb','ARM-Based Embedded & IoT'],['lab:fpga','FPGA Design'],['lab:pcb','PCB Design'],['lab:asic','ASIC Design'],['lab:tv','Testing & Validation'],['pick','Help me choose']]}}},
-    batch:{k:['batch','intake','start','starting','begin','when','date','dates','schedule','next','upcoming','bila','jadual','month','calendar','timing'],
-      a:function(){return {t:'<p>New batches open regularly. </p><p>Tell us which lab you\'re interested in on WhatsApp and we\'ll confirm the next start date and seats available.</p>',
-        q:[['wa:Hi, when does the next batch start? I am interested in: ','Ask on WhatsApp'],['courses','See all labs'],['register','How to register']]}}},
-    pick:{k:['which lab','which course','suits me','suit me','help me choose','which one','which','suit','suits','suitable','choose','recommend','best for me','beginner','confused','sesuai','career','path'],
-      a:function(){return {t:'<p>Happy to help you choose. What interests you most?</p>',
-        q:[['fit:asic','Chip design / VLSI'],['fit:fpga','Digital logic & FPGA Design'],['fit:emb','Microcontrollers & IoT'],['fit:pcb','Circuit boards / hardware'],['fit:tv','Testing & measurement']]}}},
-    fees:{k:['fee','fees','price','cost','how much','payment','pay','yuran','harga','rm','ringgit','discount'],
-      a:function(){return {t:'<p>Fees depend on the lab and the batch, so our team will send you the current fee for the course you choose.</p>',
-        q:[['wa:Hi, could you share the fee for this course: ','Get fee on WhatsApp'],['courses','See all labs']]}}},
-    hrd:{k:['hrd','hrdc','hrd corp','claim','claimable','levy','employer','company sponsor','sponsor','hrdf'],
-      a:function(){return {t:'<p>Smatrix is a <b>registered HRD Corp training provider</b>.</p><p>Message us and we\'ll guide you through the claim.</p>',
-        q:[['wa:Hi, I would like to attend a course using HRD Corp. Can you help with the claim?','Ask about HRD Corp claim'],['batch','Next batch dates']]}}},
-    cert:{k:['certificate','certification','cert','mbot','recognised','recognized','accredited','sijil','professional'],
-      a:function(){return {t:'<p>Our training is <b>professionally recognised by the Malaysia Board of Technologists (MBOT)</b>.</p><p>For details of the certificate for a specific lab, just ask our team.</p>',q:[['courses','See all labs'],['register','How to register']]}}},
-    who:{k:['student','students','fresh graduate','graduate','working','professional','engineer','eligible','eligibility','requirement','requirements','prerequisite','qualify','can i join','who can'],
-      a:function(){return {t:'<p>Both <b>students</b> and <b>working professionals</b> are welcome. Our labs are built to close the gap between university knowledge and what industry needs.</p><p>Message us with your background and we\'ll advise which lab fits you best.</p>',
-        q:[['pick','Help me choose'],['wa:Hi, I am a student/working professional with this background: ','Check my eligibility']]}}},
-    mode:{k:['online','physical','venue','location','where','campus','hands-on','hands on','mode','class','lab-based','duration','how long','hours','weeks','days'],
-      a:function(){return {t:'<p>Training is <b>hands-on and lab-based</b> in our Industry-on-Campus engineering labs, working on industry-style projects rather than only lectures.</p><p>Venue, duration and class times vary by lab and batch, so just ask us for the details.</p>',
-        q:[['wa:Hi, could you share the venue and duration for this course: ','Ask for details'],['batch','Next batch dates']]}}},
-    tools:{k:['which tool','which tools','which software','tools used','tool','tools','software','cadence','eda','xcelium','genus','virtuoso','spectre','vivado','kicad','altium','keil','hardware','board','equipment'],
-      a:function(){return {t:'<p>You work on industry-standard tools in each lab. For example, the <b>ASIC Design Lab</b> uses Cadence Xcelium, Genus, Virtuoso and Spectre with the TSMC 28nm design library.</p><p>For the exact tool list of another lab, just ask us.</p>',
-        q:[['lab:asic','ASIC Design Lab'],['wa:Hi, which tools are used in this lab: ','Ask about tools']]}}},
-    register:{k:['register','registration','apply','sign up','signup','enrol','enroll','join','book','seat','daftar','how to join'],
-      a:function(){return {t:'<p>Registering is easy:</p><ul><li>Fill in the <a href="'+REG+'" target="_blank" rel="noopener">registration form</a></li><li>Or message us on WhatsApp and we\'ll help you pick a batch</li><li>Employer-sponsored? Message us and we\'ll guide you</li></ul>',
-        q:[['link:'+REG,'Open registration form'],['batch','Next batch dates'],['wa:Hi, I would like to register for: ','Register via WhatsApp']]}}},
-    contact:{k:['contact','phone','call','whatsapp','email','talk','human','person','staff','reach','number','hubungi'],
-      a:function(){return {t:'<p>You can reach our team on <b>WhatsApp +60 12-270 2870</b> or through our <a href="'+CONTACT+'">Contact Us</a> page.</p>',q:[['wa:Hi, I have a question about your courses.','Chat on WhatsApp'],['courses','Courses available']]}}},
-    about:{k:['about','who are you','what is ioc','industry-on-campus','industry on campus','universiti malaya','university of malaya','um','smatrix','company'],
-      a:function(){return {t:'<p><b>Universiti Malaya Smatrix Industry-on-Campus (IOC)</b> is an engineering and technology ecosystem for professional design training, IR4.0, applied research and product development.</p><p><a href="who-are-we.html">Read more about us</a>.</p>',q:[['courses','Courses available'],['batch','Next batch dates']]}}},
-    thanks:{k:['thank','thanks','thank you','tq','terima kasih','ok thanks','great','awesome'],
-      a:function(){return {t:'<p>You\'re welcome! Anything else I can help with?</p>',q:MAIN}}}
+  var START=[['go:train','🎓 Professional Training'],['go:rd','🔬 Research & Product Development'],['quick','❓ Quick questions']];
+  var QUICK=[['qa:about','About '+ORG],['qa:mbot','MBOT-recognised certification'],['qa:hrd','HRD Corp'],['qa:labs','Our labs & tools'],['qa:team','Our specialists'],['qa:contact','Contact us']];
+
+  /* quick answers; k = keywords for typed questions */
+  var QA={
+    about:{k:['about','who are you','what is ioc','ioc','industry-on-campus','industry on campus','universiti malaya','university malaya','um','smatrix','company','organisation','organization'],
+      t:'<p><b>'+ORG+'</b> (Industry-on-Campus) is an engineering and technology ecosystem for professional design training, IR4.0, applied research and product development.</p><p><a href="who-are-we.html">Read more about us</a></p>'},
+    mbot:{k:['mbot','certificate','certification','cert','recognised','recognized','accredited','sijil','professional technologist','ts','technologist'],
+      t:'<p>Our professional training programmes are <b>recognised by the Malaysia Board of Technologists (MBOT)</b>, with professional certification on completion.</p>'},
+    hrd:{k:['hrd','hrdc','hrd corp','hrdf','claim','claimable','levy','employer','sponsor','sponsored','company pay'],
+      t:'<p><b>'+ORG+'</b> is a registered <b>HRD Corp training provider</b>.</p><p>If your employer is sponsoring you, choose <b>HRD Corp (via employer)</b> when you register and our team will guide you through it.</p>'},
+    labs:{k:['lab','labs','tool','tools','software','cadence','eda','xcelium','genus','innovus','virtuoso','spectre','vivado','kicad','altium','keil','equipment','facility','facilities','hardware','28nm','tsmc'],
+      t:'<p>Training and projects run in five industry-standard labs:</p><ul><li><b>ARM-Based Embedded &amp; IoT Design Lab</b>: Keil MDK, STM32CubeMX, GNU Arm toolchain</li><li><b>FPGA Design Lab</b>: Xilinx Vivado and FPGA boards</li><li><b>PCB Design and EMC Lab</b>: KiCad and Cadence Allegro X</li><li><b>ASIC Design Lab</b>: Cadence Xcelium, Genus, Innovus, Virtuoso and Spectre with the TSMC 28nm design library</li><li><b>Testing and Validation Lab</b>: oscilloscopes, signal generators and meters</li></ul><p><a href="labs.html">Explore our labs</a></p>'},
+    team:{k:['specialist','specialists','trainer','trainers','lecturer','lecturers','who teaches','instructor','professor','expert','experts','team'],
+      t:function(){return '<p>Meet our specialists:</p><ul>'+SPECIALISTS.map(function(p){return '<li><a href="specialist-'+p[1]+'.html">'+p[0]+'</a></li>'}).join('')+'</ul>'}},
+    contact:{k:['contact','phone','call','whatsapp','email','e-mail','talk','human','person','staff','reach','number','hubungi','address','location','where'],
+      t:'<p>You can reach our team on <b>WhatsApp +60 12-270 2870</b>, by email at <a href="mailto:'+EMAIL+'">'+EMAIL+'</a>, or through our <a href="'+CONTACT+'">Contact Us</a> page.</p>'},
+    details:{k:['fee','fees','price','cost','how much','payment','yuran','harga','rm','ringgit','discount','batch','intake','date','dates','schedule','when','start','starting','duration','how long','timing','time','jadual','bila'],
+      t:'<p>Our team will share the full course details with you directly when they contact you.</p><p>The quickest way is to register your interest. It only takes a minute.</p>'}
   };
-  function labAns(k){var L=LABS[k];return {t:'<p><b>'+L.n+'</b></p><p>'+L.d+'</p><p>Great if you\'re into '+L.fit+'.</p>',
-    q:[['wa:Hi, when is the next batch for the '+L.n+'?','Next batch for this lab'],['link:'+REG,'Register'],['courses','Other labs']]}}
-  function fitAns(k){var L=LABS[k];return {t:'<p>The <b>'+L.n+'</b> is a good match. It covers: '+L.d+'</p>',
-    q:[['lab:'+k,'More about this lab'],['wa:Hi, I am interested in the '+L.n+'. When is the next batch?','Ask for next batch'],['pick','Choose again']]}}
+  var GOTO={train:['training','train','course','courses','program','programme','programmes','kursus','learn','study','join','register','registration','enrol','enroll','apply','sign up','daftar','embedded','iot','fpga','asic','vlsi','chip','pcb','emc','verilog','rtl'],
+    rd:['research','product development','product','prototype','poc','proof of concept','collaborate','collaboration','r&d','rnd','project','projects','build','develop','licensing','licence','license','consultancy','consulting','design review','partner']};
 
-  /* ---- matching typed questions ---- */
+  /* ---------- guided flows ---------- */
+  /* ---- Google Form link-up: the bot submits straight into the registration form ---- */
+  var GF={url:'https://docs.google.com/forms/d/e/1FAIpQLSdJVsHZVHjULqCqWG2zZh67DlTWvgVair8dpad9LXNLCcSA2g/formResponse',
+    e:{name:'2012484902',email:'268273160',phone:'1106742023',pref:'1967619581',org:'1710918441',who:'2067430991',start:'315546305',hear:'879204493',
+       path:'387149155',lab:'1676419197',yes:'1458813161',rtype:'171540287',rarea:'137907550',
+       course:{emb:'1199287824',fpga:'326515239',asic:'624217400',pcb:'527515526'}},
+    /* exact option wording used in the form */
+    labVal:{emb:'Embedded Design and IoT',fpga:'FPGA Design',asic:'ASIC Design',pcb:'PCB Design and EMC'},
+    pathVal:{train:'Professional Training Program',rd:'Research & Product Development'},
+    /* form sections: 0 details · 1 pathway · 2 lab area · 3–6 course pages · 7 R&D */
+    pages:{emb:3,fpga:4,asic:5,pcb:6,rd:7},
+    hear:'Website chatbot'};
+  var STEPS={
+    t_area:{key:'area',label:'Course area',q:function(){return '<p>Which <b>professional course</b> are you interested in?</p>'},
+      opts:function(){return Object.keys(COURSES).map(function(k){return [k,COURSES[k].n]})}},
+    t_course:{key:'course',label:'Course',q:function(d){return '<p>Great choice! Which <b>'+esc(COURSES[d.area.v].n)+'</b> course would you like to join?</p>'},
+      opts:function(d){return COURSES[d.area.v].c.map(function(c,i){return [String(i),c[0]]})},
+      val:function(d,v){var c=COURSES[d.area.v].c[+v];return c[1]+': '+c[2]}},
+    c_who:{key:'who',label:'I am',q:function(d){var pre='';if(d.course){var c=COURSES[d.area.v].c[+d.course.v];pre='<p><b>'+esc(c[1])+'</b><br>'+esc(c[2])+'</p>'}return pre+'<p>Which best describes you?</p>'},
+      opts:function(){return ['Undergraduate student','Postgraduate student','Fresh graduate','Working engineer / technologist','Lecturer / researcher','Company representative','Other'].map(function(x){return [x,x]})}},
+    c_start:{key:'start',label:'Start',q:function(){return '<p>When would you like to start?</p>'},
+      opts:function(){return ['Next available batch','Within 1–3 months','Later this year','Just enquiring for now'].map(function(x){return [x,x]})}},
+
+    r_type:{key:'type',label:'Collaboration',q:function(){return '<p>What type of <b>collaboration</b> are you looking for?</p>'},
+      opts:function(){return [['Custom product development (we build it for you)','Custom product development'],['Joint research project','Joint research project'],['Proof of concept / prototype','Proof of concept / prototype'],['Technology licensing of an existing project','Technology licensing'],['Consultancy and design review','Consultancy & design review'],['Other','Other']]}},
+    r_area:{key:'rarea',label:'Area',q:function(){return '<p>Which area does your idea or need fall under?</p>'},
+      opts:function(){return AREAS.map(function(a){return [a[0],a[1]]})}},
+    r_proj:{key:'proj',label:'Existing project',skip:function(d){return !areaOf(d.rarea.v)[2].length},
+      q:function(){return '<p>Are you interested in one of our existing projects? <a href="research-product-development.html">See all projects</a></p>'},
+      opts:function(d){return areaOf(d.rarea.v)[2].map(function(p){return [p,p]}).concat([['None – I have a new idea','I have a new idea']])}},
+    r_idea:{key:'idea',label:'Idea / requirement',input:'text',ph:'Describe your idea or requirement…',
+      q:function(){return '<p>Briefly describe your idea or requirement: what problem should it solve, who will use it, and any must-have features.</p>'},
+      check:function(v){return v.length>=10?'':'Could you add a little more detail (at least a sentence)?'}},
+
+    c_name:{key:'name',label:'Name',input:'text',ph:'Your full name',q:function(){return '<p>Almost done! What is your <b>full name</b>?</p>'},
+      check:function(v){return /[a-z]/i.test(v)&&v.length>=2?'':'Please type your full name.'}},
+    c_email:{key:'email',label:'Email',input:'email',ph:'you@example.com',q:function(d){return '<p>Thanks, '+esc(d.name.l.split(' ')[0])+'! What is your <b>email address</b>?</p>'},
+      check:function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?'':'That doesn\'t look like an email address. Please check and type it again.'}},
+    c_phone:{key:'phone',label:'Mobile',input:'tel',ph:'e.g. +60 12-345 6789',skip:function(d){return d.pref&&d.pref.v==='Email only'},q:function(){return '<p>What is your <b>mobile number</b> (with country code)?<br><small>(This is only so our team can contact you quickly.)</small></p>'},
+      check:function(v){return (v.replace(/\D/g,'').length>=8&&/^[+\d][\d\s\-()]+$/.test(v))?'':'That doesn\'t look like a phone number. Please include the country code, e.g. +60 12-345 6789.'}},
+    c_pref:{key:'pref',label:'Preferred contact',q:function(){return '<p>How would you prefer us to get in touch with you?</p>'},
+      opts:function(){return [['Call and WhatsApp','📞 Call and WhatsApp'],['WhatsApp only','💬 WhatsApp only'],['Email only','✉️ Email']]}},
+    c_org:{key:'org',label:'Organisation',input:'text',ph:'Organisation / university / company',
+      q:function(){return '<p>Which <b>organisation, university or company</b> are you from?</p>'},
+      check:function(v){return /[a-z0-9]/i.test(v)&&v.length>=2&&!/^(skip|none|no|nil|na|n\/a|nothing|-)$/i.test(v.trim())?'':'Please type the name of your organisation, university or company.'}},
+    c_ok:{key:'ok',label:'Consent',q:function(){return '<p>Last step: do you agree that '+ORG+' may store your details and contact you about this registration?</p>'},
+      opts:function(){return [['Yes','✅ Yes, I agree']]}}
+  };
+  var FLOWS={train:{n:'Professional Training',s:['t_area','t_course','c_who','c_start','c_name','c_email','c_pref','c_phone','c_org','c_ok']},
+             rd:{n:'Research & Product Development',s:['r_type','r_area','r_proj','r_idea','c_who','c_start','c_name','c_email','c_pref','c_phone','c_org','c_ok']}};
+  function areaOf(k){for(var i=0;i<AREAS.length;i++)if(AREAS[i][0]===k)return AREAS[i];return AREAS[AREAS.length-1]}
+  /* R&D area -> exact form option */
+  var RAREA={emb:'Embedded Design and IoT',fpga:'FPGA Design',asic:'ASIC Design',pcb:'PCB Design and EMC',energy:'Energy and smart grid',tel:'Telecommunication',ns:'Not sure yet'};
+
+  var F=null; /* {path, i, d:{key:{v,l}}, hist:[]} */
+  function stepId(){return F&&FLOWS[F.path].s[F.i]}
+  function advance(){var s=FLOWS[F.path].s;F.i++;while(F.i<s.length&&STEPS[s[F.i]].skip&&STEPS[s[F.i]].skip(F.d))F.i++;
+    if(F.i>=s.length)return summary();return stepMsg()}
+  function stepMsg(pre){
+    var st=STEPS[stepId()],extra=[];
+    if(st.skippable)extra.push(['_skip','Skip']);
+    if(F.hist.length)extra.push(['_back','← Back']);
+    extra.push(['_restart','Start over']);
+    setInput(st.input?st:null);
+    return {t:(pre||'')+st.q(F.d),q:st.opts?st.opts(F.d):[],x:extra,flow:true};
+  }
+  function choose(v,label){
+    var id=stepId(),st=STEPS[id];
+    F.hist.push({i:F.i,d:JSON.stringify(F.d)});
+    F.d[st.key]={v:v,l:st.val?st.val(F.d,v):label};
+    return advance();
+  }
+  function skip(){F.hist.push({i:F.i,d:JSON.stringify(F.d)});return advance()}
+  function back(){var h=F.hist.pop();F.i=h.i;F.d=JSON.parse(h.d);return stepMsg()}
+  function startFlow(p){F={path:p,i:-1,d:{},hist:[]};var r=advance();
+    r.t=(p==='train'?'<p>Let\'s find the right <b>professional course</b> for you. I\'ll ask a few quick questions.</p>':'<p>Great, let\'s hear about your project. I\'ll ask a few quick questions so the right specialist can get back to you.</p>')+r.t;return r}
+
+  function formData(path,d){
+    var f=new URLSearchParams(),E=GF.e,v=function(k){return d[k]?d[k].v:''};
+    f.append('emailAddress',v('email'));f.append('entry.'+E.name,v('name'));f.append('entry.'+E.email,v('email'));if(v('phone'))f.append('entry.'+E.phone,v('phone'));
+    f.append('entry.'+E.pref,v('pref'));f.append('entry.'+E.org,v('org'));
+    f.append('entry.'+E.who,v('who'));f.append('entry.'+E.start,v('start'));f.append('entry.'+E.hear,path==='rd'?(GF.hear+(v('proj')?' | Interested project: '+v('proj'):'')+' | Idea: '+v('idea')):GF.hear);
+    f.append('entry.'+E.path,GF.pathVal[path]);
+    var pages=[0,1];
+    if(path==='train'){var a=d.area.v;f.append('entry.'+E.lab,GF.labVal[a]);f.append('entry.'+E.yes,'Yes');f.append('entry.'+E.course[a],d.course.l);pages.push(2,GF.pages[a])}
+    else{f.append('entry.'+E.rtype,v('type'));f.append('entry.'+E.rarea,RAREA[v('rarea')]||'Not sure yet');pages.push(GF.pages.rd)}
+    f.append('pageHistory',pages.join(','));
+    return f;
+  }
+  function submit(path,d,done){
+    var ok=false;
+    try{fetch(GF.url,{method:'POST',mode:'no-cors',body:formData(path,d)}).then(function(){ok=true;done(true)},function(){done(false)})}catch(e){done(false)}
+    setTimeout(function(){if(!ok)done(null)},12000);
+  }
+  function summary(){
+    var path=F.path,fl=FLOWS[path],d=F.d,rows=[['Pathway',fl.n]];
+    fl.s.forEach(function(id){var st=STEPS[id];if(d[st.key]&&st.key!=='ok')rows.push([st.label,d[st.key].l.replace(/^(📞|💬|✉️|✅) /,'')])});
+    var msg='Hi, I would like to register my interest via the website.\n'+rows.map(function(r){return r[0]+': '+r[1]}).join('\n');
+    var sum='<dl class="cb-sum">'+rows.map(function(r){return '<dt>'+esc(r[0])+'</dt><dd>'+esc(r[1])+'</dd>'}).join('')+'</dl>';
+    F=null;setInput(null);
+    var sent=false;
+    var t0=Date.now();
+    submit(path,d,function(res){if(sent)return;sent=true;setTimeout(function(){
+      var how=!d.pref?'phone':d.pref.v==='Email only'?'email':d.pref.v==='WhatsApp only'?'WhatsApp':'phone or WhatsApp';
+      if(res)reply({t:'<p>✅ <b>Your registration has been sent to our team.</b></p><p>Thank you, '+esc(d.name.v.split(' ')[0])+'! Our team will contact you by '+how+' soon.</p>',
+        q:[['wa*:'+msg,'Chat with us on WhatsApp'],['_restart','Start over'],['quick','Quick questions']]});
+      else reply({t:'<p>Sorry, I couldn\'t submit your details just now. Please send them to our team on WhatsApp instead; everything is already filled in.</p>',
+        q:[['wa*:'+msg,'Send to our team on WhatsApp'],['link:'+REG,'Open registration form'],['_restart','Start over']]});
+    },Math.max(0,1800-(Date.now()-t0)))});
+    return {t:'<p>Thank you! Here is a summary of your details:</p>'+sum+'<p>Sending it to our team…</p>'};
+  }
+
+  /* ---------- typed questions ---------- */
   function norm(s){return ' '+s.toLowerCase().replace(/[^a-z0-9&+ -]/g,' ').replace(/\s+/g,' ')+' '}
-  function match(text){
-    var s=norm(text),best=null,score=0,named=null;
-    for(var k in LABS){var nm=k==='emb'?['embedded','iot','arm','microcontroller','stm32','firmware','esp32','arduino']:k==='fpga'?['fpga','verilog','vhdl','xilinx','vivado','zynq']:k==='pcb'?['pcb','emc','emi','circuit board','layout','kicad','altium']:k==='tv'?['testing','validation','oscilloscope','measurement']:['asic','vlsi','chip','rtl','uvm','systemverilog','verification','synthesis','physical design','semiconductor'];
-      nm.forEach(function(w){if(s.indexOf(' '+w)>-1&&3>score){/* lab named: answer about it unless asking dates/fees */best='lab:'+k;score=2.5;named=k}})}
-    for(var key in KB){KB[key].k.forEach(function(w){if(s.indexOf(' '+w+' ')>-1||(w.length>4&&s.indexOf(w)>-1)){var sc=w.split(' ').length+(key==='batch'||key==='fees'||key==='register'?1:0);if(sc>score){score=sc;best=key}}})}
-    if(named){['batch','fees','register'].forEach(function(x){KB[x].k.forEach(function(w){if(s.indexOf(' '+w+' ')>-1)best=x+'@'+named})})}
-    return best;
+  function hit(s,w){return s.indexOf(' '+w+' ')>-1||(w.length>4&&s.indexOf(w)>-1)}
+  function matchQA(text){var s=norm(text),best=null,score=0;
+    for(var k in QA)QA[k].k.forEach(function(w){if(hit(s,w)){var sc=w.split(' ').length+(k==='details'?0.5:0);if(sc>score){score=sc;best=k}}});return best}
+  function matchGo(text){var s=norm(text);for(var p in GOTO)for(var i=0;i<GOTO[p].length;i++)if(hit(s,GOTO[p][i]))return p;return null}
+  function matchOpt(text,opts){var s=text.toLowerCase().trim();for(var i=0;i<opts.length;i++){var l=opts[i][1].toLowerCase().replace(/^[^a-z0-9]+/,'');if(l===s||l.indexOf(s)===0&&s.length>3)return opts[i]}return null}
+  function qaAns(k){var a=QA[k],t=typeof a.t==='function'?a.t():a.t;
+    var q=F?[['_resume','↩ Continue where I left off'],['quick','More questions']]:(k==='details'?[['go:train','Register for a course'],['go:rd','Discuss a project'],['quick','More questions']]:[['quick','More questions'],['go:train','🎓 Professional Training'],['go:rd','🔬 Research & Product Development']]);
+    return {t:t,q:q}}
+  function hello(){return {t:'<p>Hi! 👋 I\'m the <b>IOC Assistant</b> for '+ORG+'.</p><p>How can I help you?</p>',q:START}}
+  function quickMenu(){return {t:'<p>What would you like to know?</p>',q:F?[['_resume','↩ Continue where I left off']].concat(QUICK):QUICK.concat([['_home','↩ Main menu']])}}
+
+  function route(id,label){
+    if(id==='_restart'){F=null;setInput(null);return hello()}
+    if(id==='_home'){return hello()}
+    if(id==='_back')return back();
+    if(id==='_skip')return skip();
+    if(id==='_resume')return stepMsg();
+    if(id==='quick')return quickMenu();
+    if(id.indexOf('go:')===0)return startFlow(id.slice(3));
+    if(id.indexOf('qa:')===0)return qaAns(id.slice(3));
+    if(id.indexOf('opt:')===0)return choose(id.slice(4),label);
+    return null;
   }
-  function answer(key){
-    if(!key)return null;
-    if(key.indexOf('@')>-1){var p=key.split('@'),L=LABS[p[1]],base=KB[p[0]].a();
-      base.q=[['wa:Hi, '+(p[0]==='fees'?'could you share the fee for':p[0]==='register'?'I would like to register for':'when is the next batch for')+' the '+L.n+'?',p[0]==='fees'?'Get fee for '+L.n.replace(' Design Lab',''):p[0]==='register'?'Register for '+L.n.replace(' Design Lab',''):'Next '+L.n.replace(' Design Lab','')+' batch'],['lab:'+p[1],'About this lab'],['courses','Other labs']];
-      return base}
-    if(key.indexOf('lab:')===0)return labAns(key.slice(4));
-    if(key.indexOf('fit:')===0)return fitAns(key.slice(4));
-    return KB[key]?KB[key].a():null;
+  function typed(text){
+    if(F){var st=STEPS[stepId()];
+      if(st.input&&st.skippable&&/^(skip|none|no|-|n\/a|na)$/i.test(text.trim()))return skip();
+      if(st.input){var err=st.check?st.check(text):'';if(err){var r=stepMsg();r.t='<p>'+err+'</p>';return r}
+        F.hist.push({i:F.i,d:JSON.stringify(F.d)});F.d[st.key]={v:text,l:text};return advance()}
+      var o=matchOpt(text,st.opts(F.d));if(o)return choose(o[0],o[1]);
+      var k=matchQA(text);if(k)return qaAns(k);
+      var r2=stepMsg();r2.t='<p>Please choose one of the options below, or tap <b>Start over</b>.</p>';return r2}
+    var g=matchGo(text),k2=matchQA(text);
+    if(k2&&k2!=='details')return qaAns(k2);
+    if(g)return startFlow(g);
+    if(k2)return qaAns(k2);
+    if(/^(hi|hello|hey|hai|helo|salam|good (morning|afternoon|evening)|menu)\b/i.test(text.trim()))return hello();
+    if(/thank|tq|terima kasih/i.test(text))return {t:'<p>You\'re welcome! Anything else I can help with?</p>',q:START};
+    return {t:'<p>Sorry, I\'m not sure about that one. Our team can answer it directly on WhatsApp, or choose an option below.</p>',q:[['wa:Hi, I have a question: '+text,'Ask our team on WhatsApp']].concat(START)};
   }
 
-  /* ---- UI ---- */
+  /* ---------- UI ---------- */
   var ic={chip:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>',
     chat:'<svg class="cb-o" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg>',
     x:'<svg class="cb-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>',
@@ -1797,50 +1935,59 @@ body{padding-bottom:84px}
   var btn=document.createElement('button');btn.className='cb-btn';btn.type='button';btn.setAttribute('aria-label','Open chat assistant');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','cb');btn.innerHTML=ic.chat+ic.x;
   var tip=document.createElement('div');tip.className='cb-tip';tip.setAttribute('aria-hidden','true');tip.textContent="Hi, I'm here to assist you! 👋";tip.addEventListener('click',function(){btn.click()});
   var box=document.createElement('div');box.className='cb';box.id='cb';box.setAttribute('role','dialog');box.setAttribute('aria-label','IOC Assistant chat');box.setAttribute('aria-hidden','true');
-  box.innerHTML='<div class="cb-hd"><span class="cb-av">'+ic.chip+'<i></i></span><div><b>IOC Assistant</b><small>Courses, batches &amp; registration</small></div><button class="cb-cl" type="button" aria-label="Close chat">'+ic.x.replace('cb-x','')+'</button></div>'+
+  var PH='Type your question…';
+  box.innerHTML='<div class="cb-hd"><span class="cb-av">'+ic.chip+'<i></i></span><div><b>IOC Assistant</b><small>Training, R&amp;D &amp; registration</small></div><button class="cb-cl" type="button" aria-label="Close chat">'+ic.x.replace('cb-x','')+'</button></div>'+
     '<div class="cb-log" role="log" aria-live="polite"></div>'+
-    '<form class="cb-f"><label class="cb-sr" for="cb-in">Type your question</label><input id="cb-in" type="text" autocomplete="off" placeholder="Ask about courses, batches, fees…" maxlength="200"><button type="submit" aria-label="Send">'+ic.send+'</button></form>';
+    '<form class="cb-f"><label class="cb-sr" for="cb-in">Type your message</label><input id="cb-in" type="text" autocomplete="off" placeholder="'+PH+'" maxlength="400"><button type="submit" aria-label="Send">'+ic.send+'</button></form>';
   document.body.appendChild(tip);document.body.appendChild(box);document.body.appendChild(btn);
-  var log=box.querySelector('.cb-log'),form=box.querySelector('form'),inp=box.querySelector('input'),started=false,lastQ='';
+  var log=box.querySelector('.cb-log'),form=box.querySelector('form'),inp=box.querySelector('input'),started=false;
+  function setInput(st){inp.placeholder=st?st.ph:PH;inp.type=st&&st.input==='tel'?'tel':st&&st.input==='email'?'email':'text';inp.setAttribute('autocomplete',st&&st.input==='tel'?'tel':st&&st.input==='email'?'email':st&&st.key==='name'?'name':st&&st.key==='org'?'organization':'off');box.classList.toggle('cb-typing',!!st);if(st&&box.classList.contains('open'))setTimeout(function(){inp.focus()},50)}
 
   function scroll(){log.scrollTop=log.scrollHeight}
   function say(html,who){var m=document.createElement('div');m.className='cb-m '+who;if(who==='me')m.textContent=html;else m.innerHTML=html;log.appendChild(m);scroll();return m}
-  function chips(q){
-    var old=log.querySelector('.cb-q:last-child');
-    var w=document.createElement('div');w.className='cb-q';
-    q.forEach(function(c){
+  function chips(q,x,flow){
+    var w=document.createElement('div');w.className='cb-q'+(flow?' cb-opts':'');
+    function add(c,extra){
       var id=c[0],el;
-      if(id.indexOf('wa:')===0||id.indexOf('link:')===0){el=document.createElement('a');el.href=id.indexOf('wa:')===0?wa(id.slice(3)+(id.slice(-2)===': '?lastQ:'')):id.slice(5);el.target='_blank';el.rel='noopener';if(id.indexOf('wa:')===0)el.className='wa'}
-      else{el=document.createElement('button');el.type='button';el.addEventListener('click',function(){ask(c[1],id)})}
+      if(id.indexOf('wa:')===0||id.indexOf('wa*:')===0||id.indexOf('link:')===0){el=document.createElement('a');
+        el.href=id.indexOf('link:')===0?id.slice(5):wa(id.slice(id.indexOf(':')+1));el.target='_blank';el.rel='noopener';if(id.indexOf('wa')===0)el.className='wa'}
+      else{el=document.createElement('button');el.type='button';el.addEventListener('click',function(){ask(c[1].replace(/^[^\w(]+/,''),flow&&!extra?'opt:'+id:id)})}
+      if(extra)el.classList.add('cb-nav');
       el.textContent=c[1];w.appendChild(el);
-    });
+    }
+    (q||[]).forEach(function(c){add(c,false)});
+    if(x&&x.length){var main=w;w=document.createElement('div');w.className='cb-navrow';x.forEach(function(c){add(c,true)});main.appendChild(w);w=main}
     log.appendChild(w);scroll();
   }
   function reply(a){
     var t=document.createElement('div');t.className='cb-ty';t.innerHTML='<i></i><i></i><i></i>';t.setAttribute('aria-label','Assistant is typing');log.appendChild(t);scroll();
-    setTimeout(function(){t.remove();say(a.t,'bot');if(a.q)chips(a.q)},reduce?0:550+Math.min(a.t.length,400));
+    setTimeout(function(){t.remove();say(a.t,'bot');if((a.q&&a.q.length)||a.x)chips(a.q,a.x,a.flow)},reduce?0:450+Math.min(a.t.length/2,350));
   }
-  function ask(text,key){
+  function ask(text,id){
     [].forEach.call(log.querySelectorAll('.cb-q'),function(q){q.remove()});
-    say(text,'me');if(!key)lastQ=text;
-    var a=answer(key||match(text));
-    if(!a)a={t:'<p>Sorry, I\'m not sure about that one. Our team can answer it directly on WhatsApp, or pick a topic below.</p>',q:[['wa:Hi, I have a question: '+text,'Ask our team on WhatsApp']].concat(MAIN.slice(0,4))};
-    reply(a);
+    say(text,'me');
+    reply((id&&route(id,text))||typed(text));
   }
   function open(){
     box.classList.add('open');box.setAttribute('aria-hidden','false');btn.setAttribute('aria-expanded','true');btn.setAttribute('aria-label','Close chat assistant');tip.classList.remove('on');
-    if(!started){started=true;reply(KB.hello.a())}
+    if(!started){started=true;reply(hello())}
     setTimeout(function(){inp.focus()},200);
   }
   function close(){box.classList.remove('open');box.setAttribute('aria-hidden','true');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-label','Open chat assistant');btn.focus()}
-  btn.addEventListener('click',function(){box.classList.contains('open')?close():open()});
+  /* soft pop sound when the chat opens (generated, no audio file) */
+  var AC=null;
+  function pop(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();
+    var t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type='sine';
+    o.frequency.setValueAtTime(520,t);o.frequency.exponentialRampToValueAtTime(980,t+0.08);
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.18,t+0.015);g.gain.exponentialRampToValueAtTime(0.0001,t+0.16);
+    o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+0.18)}catch(e){}}
+  btn.addEventListener('click',function(){if(box.classList.contains('open'))close();else{pop();open()}});
   box.querySelector('.cb-cl').addEventListener('click',close);
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('open'))close()});
   form.addEventListener('submit',function(e){e.preventDefault();var v=inp.value.trim();if(!v)return;inp.value='';ask(v)});
   /* friendly nudge once, a few seconds after arrival */
   setTimeout(function(){if(!started){tip.classList.add('on');setTimeout(function(){tip.classList.remove('on')},9000)}},1500);
 })();
-
 </script>
 
 <script>
@@ -1904,6 +2051,17 @@ body{padding-bottom:84px}
 @keyframes umShine{0%{background-position:150% 0}45%,100%{background-position:-60% 0}}
 .logo-um:hover .um-shine{animation-duration:1.6s}
 @media (prefers-reduced-motion:reduce){.logo-um .um-shine{animation:none;opacity:0}}
+
+/* ===== IOC Assistant v2: guided flow ===== */
+.cb-q.cb-opts{flex-direction:column;align-items:flex-start}
+.cb-q.cb-opts button:not(.cb-nav){text-align:left;border-radius:12px!important;max-width:100%}
+.cb-q .cb-nav{font-size:.74rem!important;padding:5px 10px!important;opacity:.85}
+.cb-q.cb-opts .cb-nav{display:inline-flex}
+.cb-sum{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:8px 0 0;padding:10px 12px;background:#f2f7fe;border:1px solid rgba(10,88,201,.18);border-radius:10px;font-size:.82rem;line-height:1.4}
+.cb-sum dt{font-weight:600;color:#0a58c9;white-space:nowrap}
+.cb-sum dd{margin:0;color:#06121f;word-break:break-word}
+.cb.cb-typing .cb-f{box-shadow:inset 0 0 0 2px rgba(62,230,184,.6)}
+.cb-navrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
 </style>
 <script>
 /* UM logo shine: mask the light sweep to the logo's own shape */
