@@ -2450,7 +2450,20 @@ body{padding-bottom:84px}
     if(id.indexOf('opt:')===0)return choose(id.slice(4),label);
     return null;
   }
+  /* ---- team link: shown only when a team member introduces themselves, e.g. "hi im gourav from smatrix".
+     This only hides the link. The team page itself is locked with a password and pattern. ---- */
+  var TEAM=['gourav','pramita','jasvinder'],TEAM_URL='team/'; /* first names in small letters */
+  function teamLink(text){
+    if(F&&STEPS[stepId()].input)return null; /* never interrupt the registration form */
+    var s=text.toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
+    if(!/\bsmatrix\b/.test(s))return null;
+    for(var i=0;i<TEAM.length;i++){var n=TEAM[i];
+      if(new RegExp('\\b(im|i am|this is|its|my name is|saya|nama saya)( engr| tadakamalla)* '+n+'\\b').test(s)||new RegExp('\\b'+n+' (here|sini)\\b').test(s))
+        return {t:'<p>Hi '+esc(n.charAt(0).toUpperCase()+n.slice(1))+'! 👋 Here is the team page.</p><p>You will need the password and pattern to open it.</p>',q:[['link:'+TEAM_URL,'🔒 Open team page'],['_home','↩ Main menu']]}}
+    return null;
+  }
   function typed(text){
+    var tl=teamLink(text);if(tl)return tl;
     if(F){var st=STEPS[stepId()];
       if(st.input&&st.skippable&&/^(skip|none|no|-|n\/a|na)$/i.test(text.trim()))return skip();
       if(st.input){var err=st.check?st.check(text):'';if(err){var r=stepMsg();r.t='<p>'+err+'</p>';return r}
