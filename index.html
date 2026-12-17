@@ -2452,7 +2452,7 @@ body{padding-bottom:84px}
   }
   /* ---- team link: shown only when a team member introduces themselves, e.g. "hi im gourav from smatrix".
      This only hides the link. The team page itself is locked with a password and pattern. ---- */
-  var TEAM=['gourav','pramita','jasvinder'],TEAM_URL='team/'; /* first names in small letters */
+  var TEAM=['gourav','pramita','jasvinder'],TEAM_URL='team.html'; /* first names in small letters */
   function teamLink(text){
     if(F&&STEPS[stepId()].input)return null; /* never interrupt the registration form */
     var s=text.toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
