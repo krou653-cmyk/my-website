@@ -1878,7 +1878,7 @@ body{padding-bottom:84px}
     var p1=P(x0+.7,z0+.7,t);ctx.beginPath();ctx.ellipse(p1[0],p1[1],3,1.6,0,0,7);ctx.fillStyle='rgba(160,240,248,.8)';ctx.fill();
   }
 
-  function frame(now){tNow=(now-t0)/1000;mx+=(tmx-mx)*.04;my+=(tmy-my)*.04;draw();raf=requestAnimationFrame(frame)}
+  var lastF=0,FI=matchMedia('(pointer:coarse)').matches?60:32;function frame(now){raf=requestAnimationFrame(frame);if(now-lastF<FI)return;lastF=now;tNow=(now-t0)/1000;mx+=(tmx-mx)*.08;my+=(tmy-my)*.08;draw()}
   function start(){if(still){draw();return}if(!raf)raf=requestAnimationFrame(frame)}
   function stop(){cancelAnimationFrame(raf);raf=0}
   if(!still){
@@ -2426,7 +2426,7 @@ body{padding-bottom:84px}
 
   /* ---------- typed questions ---------- */
   function norm(s){return ' '+s.toLowerCase().replace(/[^a-z0-9&+ -]/g,' ').replace(/\s+/g,' ')+' '}
-  function hit(s,w){return s.indexOf(' '+w+' ')>-1||(w.length>4&&s.indexOf(w)>-1)}
+  function hit(s,w){return s.indexOf(' '+w+' ')>-1||(w.length>4&&w.indexOf(' ')<0&&s.indexOf(w)>-1)}
   function matchQA(text){var s=norm(text),best=null,score=0;
     for(var k in QA)QA[k].k.forEach(function(w){if(hit(s,w)){var sc=w.split(' ').length+(k==='details'?0.5:0);if(sc>score){score=sc;best=k}}});return best}
   function matchGo(text){var s=norm(text);for(var p in GOTO)for(var i=0;i<GOTO[p].length;i++)if(hit(s,GOTO[p][i]))return p;return null}
@@ -2450,6 +2450,9 @@ body{padding-bottom:84px}
     return null;
   }
   function typed(text){
+    var tm=text.trim().match(/\b(?:i'?m|i am|this is)\s+(gourav|gaurav|jasvinder|jas|pramita|pramitha)\s+(?:from|at)\s+(?:the\s+)?smatrix\b/i);
+    if(tm){var nm={gaurav:'Gourav',jas:'Jasvinder',pramitha:'Pramita'}[tm[1].toLowerCase()]||tm[1].charAt(0).toUpperCase()+tm[1].slice(1).toLowerCase();
+      return {t:'<p>Hi '+nm+'! 👋 Welcome back.</p><p>You can open the <b>Team area</b> here:</p>',q:[['link:team.html','🔒 Team area'],['_home','↩ Main menu']]}}
     if(F){var st=STEPS[stepId()];
       if(st.input&&st.skippable&&/^(skip|none|no|-|n\/a|na)$/i.test(text.trim()))return skip();
       if(st.input){var err=st.check?st.check(text):'';if(err){var r=stepMsg();r.t='<p>'+err+'</p>';return r}
@@ -2609,6 +2612,20 @@ body{padding-bottom:84px}
  function fit(){s.style.left=im.offsetLeft+'px';s.style.top=im.offsetTop+'px';s.style.width=im.offsetWidth+'px';s.style.height=im.offsetHeight+'px';s.style.right='auto';s.style.bottom='auto'}
  var u='url("'+im.currentSrc||im.src+'")';u='url("'+(im.currentSrc||im.src)+'")';s.style.webkitMaskImage=u;s.style.maskImage=u;
  w.appendChild(s);fit();im.complete||im.addEventListener('load',fit);addEventListener('resize',fit);
+})();
+</script>
+<script>
+/* ===== performance: pause animations that are off screen or in a hidden tab ===== */
+(function(){
+  if(!('IntersectionObserver' in window))return;
+  var svgs=[].filter.call(document.querySelectorAll('svg'),function(s){return !s.parentNode.closest('svg')&&s.querySelector('animate,animateMotion,animateTransform,set')});
+  var vis=new WeakMap();
+  var io=new IntersectionObserver(function(en){en.forEach(function(e){vis.set(e.target,e.isIntersecting);try{(e.isIntersecting&&!document.hidden)?e.target.unpauseAnimations():e.target.pauseAnimations()}catch(x){}})},{rootMargin:'200px 0px'});
+  svgs.forEach(function(s){io.observe(s)});
+  var st=document.createElement('style');st.textContent='.anim-off,.anim-off *,.anim-off *::before,.anim-off *::after{animation-play-state:paused!important}';document.head.appendChild(st);
+  var io2=new IntersectionObserver(function(en){en.forEach(function(e){e.target.classList.toggle('anim-off',!e.isIntersecting)})},{rootMargin:'200px 0px'});
+  [].forEach.call(document.querySelectorAll('main section, main article, footer, .ticker'),function(s){io2.observe(s)});
+  document.addEventListener('visibilitychange',function(){svgs.forEach(function(s){try{(document.hidden||vis.get(s)===false)?s.pauseAnimations():s.unpauseAnimations()}catch(x){}})});
 })();
 </script>
 </body>
