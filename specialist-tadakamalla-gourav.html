@@ -1326,7 +1326,7 @@ body{padding-bottom:84px}
 <script>
 /* light circuit-board background (pauses when tab hidden or reduced motion) */
 (function(){
-  var cv=document.getElementById('circuit'),ctx=cv.getContext('2d');
+  var cv=document.getElementById('circuit'),ctx=cv.getContext('2d',{desynchronized:true});
   var G=46,paths=[],pulses=[],W,H,layer,raf,dpr=Math.min(devicePixelRatio||1,1.5);
   var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function rnd(n){return Math.floor(Math.random()*n)}

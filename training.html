@@ -1899,7 +1899,7 @@ body{padding-bottom:84px}
 <script>
 /* ===== background: 3D circuit floor + floating 3D chip (same blue-teal, white traces) ===== */
 (function(){
-  var cv=document.getElementById('circuit'),ctx=cv.getContext('2d');
+  var cv=document.getElementById('circuit'),ctx=cv.getContext('2d',{desynchronized:true});
   var dpr=Math.min(devicePixelRatio||1,1.5),W,H,raf=0,S={};
   var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var mx=0,tmx=0,my=0,tmy=0,sy=scrollY,t0=performance.now(),tNow=0;
